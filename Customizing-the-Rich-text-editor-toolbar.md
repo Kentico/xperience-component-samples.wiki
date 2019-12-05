@@ -35,7 +35,7 @@ Include the script into the layout of your pages (e.g. `~/Views/Shared/_Layout.c
 }
 ```
 
-## 2. Use the defined configuration in a widget
+## 2. Use defined configurations in widgets
 When rendering the [Rich text](https://github.com/Kentico/ems-mvc-components/tree/master/Kentico.InlineEditor.RichText) inline editor in a view of a widget, specify a configuration name as a parameter of the __RichTextEditor__ method:
 ```csharp
 @using Kentico.PageBuilder.Web.Mvc
