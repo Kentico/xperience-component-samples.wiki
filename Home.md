@@ -4,5 +4,7 @@ The [repository](https://github.com/Kentico/ems-mvc-components) contains [page b
 
 On this Wiki, you can find additional instructions and customization scenarios for components contained in the [repository](https://github.com/Kentico/ems-mvc-components).
 
+For installation instructions, visit README files of individual components in the [repository](https://github.com/Kentico/ems-mvc-components).
+
 ## Contents
 * [Customizing the Rich text editor toolbar](https://github.com/Kentico/ems-mvc-components/wiki/Customizing-the-Rich-text-editor-toolbar)
