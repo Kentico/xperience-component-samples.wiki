@@ -1,8 +1,10 @@
-To provide better experience for content editors, you can customize the toolbar of the [Rich text](https://github.com/Kentico/ems-mvc-components/tree/master/Kentico.InlineEditor.RichText) inline editor to display specific set of [buttons and format options](https://www.froala.com/wysiwyg-editor/docs/options). You can configure the inline editor to display different toolbar for each widget.
+To provide a better experience for content editors, you can customize the toolbar of the [Rich text](https://github.com/Kentico/ems-mvc-components/tree/master/Kentico.InlineEditor.RichText) inline editor to display a specific set of [buttons and format options](https://www.froala.com/wysiwyg-editor/docs/options). You can configure the inline editor to display different toolbar for each widget.
 
 ## 1. Define toolbar configurations
 
 Within your MVC project, create a JavaScript file for the toolbar configurations. It is recommended to store this file in the `~/Scripts` folder of your project. In this file, define the [toolbar options](https://www.froala.com/wysiwyg-editor/docs/options) for each configuration as seen in the code example below.
+
+To customize the default [Rich text](https://github.com/Kentico/ems-mvc-components/tree/master/Kentico.Widget.RichText) widget provided in the repository, define the _default_ configuration.
 ```JavaScript
 (function (pageBuilder) {
     var richTextEditor = pageBuilder.richTextEditor = pageBuilder.richTextEditor || {};
@@ -25,7 +27,7 @@ Within your MVC project, create a JavaScript file for the toolbar configurations
 })(window.kentico.pageBuilder);
 ```
 
-Include the script into the layout of your pages (e.g. `~/Views/Shared/_Layout.cshtml`):
+Include the script containing the configurations into the layout of your pages (e.g. `~/Views/Shared/_Layout.cshtml`):
 ```csharp
 @using Kentico.PageBuilder.Web.Mvc
 
@@ -43,4 +45,4 @@ When rendering the [Rich text](https://github.com/Kentico/ems-mvc-components/tre
 Html.Kentico().RichTextEditor(propertyName, "simple");
 ```
 
-Now, whenever you add widgets containing the [Rich text](https://github.com/Kentico/ems-mvc-components/tree/master/Kentico.InlineEditor.RichText) inline editor to a page through the page builder, will see customized toolbar for each widget.
+Now, whenever you add widgets containing the [Rich text](https://github.com/Kentico/ems-mvc-components/tree/master/Kentico.InlineEditor.RichText) inline editor to a page through the page builder, you will see a customized toolbar for each widget.
