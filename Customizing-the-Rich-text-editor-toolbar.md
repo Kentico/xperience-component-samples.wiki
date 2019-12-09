@@ -4,16 +4,13 @@ To provide a better experience for content editors, you can customize the toolba
 
 Within your MVC project, create a JavaScript file for the toolbar configurations. It is recommended to store this file in the `~/Scripts` folder of your project. In this file, define the [toolbar options](https://www.froala.com/wysiwyg-editor/docs/options) for each configuration as seen in the code example below.
 
-To customize the default [Rich text](https://github.com/Kentico/ems-mvc-components/tree/master/Kentico.Widget.RichText) widget provided in the repository, define the _default_ configuration.
 ```JavaScript
 (function (pageBuilder) {
     var richTextEditor = pageBuilder.richTextEditor = pageBuilder.richTextEditor || {};
     var configurations = richTextEditor.configurations = richTextEditor.configurations || {};
-    // Overrides the configuration of the default 'Kentico.Widget.RichText'
-    // and sets to toolbar to be visible at all times
+    // Overrides the default configuration of widgets (i.e. when no configuration is specified)
     configurations["default"] = {
         toolbarVisibleWithoutSelection: true,
-        toolbarInline: true
     };
 
     // Defines a new configuration for a simple toolbar with only formatting
@@ -21,7 +18,6 @@ To customize the default [Rich text](https://github.com/Kentico/ems-mvc-componen
     configurations["simple"] = {
         toolbarButtons: ['paragraphFormat', '|', 'bold', 'italic', 'underline', '|', 'align', 'formatOL', 'formatUL'],
         paragraphFormatSelection: true,
-        toolbarVisibleWithoutSelection: true,
         toolbarInline: false
     };
 })(window.kentico.pageBuilder);
@@ -44,7 +40,7 @@ Include the script containing the configurations into the layout of your pages (
 ```
 
 ## 2. Use defined configurations in widgets
-When rendering the [Rich text](https://github.com/Kentico/ems-mvc-components/tree/master/Kentico.InlineEditor.RichText) inline editor in a view of a widget, specify a configuration name as a parameter of the __RichTextEditor__ method:
+When rendering the [Rich text](https://github.com/Kentico/ems-mvc-components/tree/master/Kentico.InlineEditor.RichText) inline editor in a view of a widget, specify a configuration name as a parameter of the __RichTextEditor__ method. If you do not specify any configuration, a default configuration (named _default_) is used.
 ```csharp
 @using Kentico.PageBuilder.Web.Mvc
 
