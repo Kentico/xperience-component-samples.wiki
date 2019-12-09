@@ -27,10 +27,16 @@ To customize the default [Rich text](https://github.com/Kentico/ems-mvc-componen
 })(window.kentico.pageBuilder);
 ```
 
-Include the script containing the configurations into the layout of your pages (e.g. `~/Views/Shared/_Layout.cshtml`):
+Include the script containing the configurations into the layout of your pages (e.g. `~/Views/Shared/_Layout.cshtml`). The toolbar configuration script needs to be registered after page builder scripts.
 ```csharp
 @using Kentico.PageBuilder.Web.Mvc
 
+...
+
+@* Register page builder scripts *@
+@Html.Kentico().PageBuilderScripts()
+
+@* Register the toolbar configuration script *@
 @if(Context.Kentico().PageBuilder().EditMode)
 {
     @Scripts.Render("~/Scripts/MyComponentsConfiguration.js")
