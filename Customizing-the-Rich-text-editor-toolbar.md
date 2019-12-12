@@ -44,7 +44,7 @@ When rendering the [Rich text](https://github.com/Kentico/ems-mvc-components/tre
 ```csharp
 @using Kentico.PageBuilder.Web.Mvc
 
-Html.Kentico().RichTextEditor(propertyName, "simple");
+Html.Kentico().RichTextEditor(editablePropertyName, "simple");
 ```
 
 Now, whenever you add widgets containing the [Rich text](https://github.com/Kentico/ems-mvc-components/tree/master/Kentico.InlineEditor.RichText) inline editor to a page through the page builder, you will see a customized toolbar for each widget.
