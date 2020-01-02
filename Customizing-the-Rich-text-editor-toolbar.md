@@ -42,9 +42,9 @@ Include the script containing the configurations into the layout of your pages (
 ## 2. Use defined configurations in widgets
 When rendering the [Rich text](https://github.com/Kentico/ems-mvc-components/tree/master/Kentico.InlineEditor.RichText) inline editor in a view of a widget, specify a configuration name as a parameter of the __RichTextEditor__ method. If you do not specify any configuration, a default configuration (named _default_) is used.
 ```csharp
-@using Kentico.PageBuilder.Web.Mvc
+@using Kentico.Components.Web.Mvc.InlineEditors
 
-Html.Kentico().RichTextEditor(editablePropertyName, "simple");
+@Html.Kentico().RichTextEditor(editablePropertyName, "simple");
 ```
 
 Now, whenever you add widgets containing the [Rich text](https://github.com/Kentico/ems-mvc-components/tree/master/Kentico.InlineEditor.RichText) inline editor to a page through the page builder, you will see a customized toolbar for each widget.
