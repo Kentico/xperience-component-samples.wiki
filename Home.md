@@ -4,3 +4,4 @@ On this Wiki, you can find additional instructions and customization scenarios f
 
 ## Contents
 * [Customizing the Rich text editor toolbar](https://github.com/Kentico/ems-mvc-components/wiki/Customizing-the-Rich-text-editor-toolbar)
+* [Implementing Rich text editor plugins](https://github.com/Kentico/ems-mvc-components/wiki/Implementing-Rich-text-editor-plugins)
