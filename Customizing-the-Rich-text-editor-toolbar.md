@@ -1,51 +1,81 @@
-To provide a better experience for content editors, you can customize the toolbar of the [Rich text](https://github.com/Kentico/ems-mvc-components/tree/master/Kentico.InlineEditor.RichText) inline editor to display a specific set of [buttons and format options](https://www.froala.com/wysiwyg-editor/docs/options). You can configure the inline editor to display different toolbar for each widget.
+If you want to add features to the [Rich text](https://github.com/Kentico/ems-mvc-components/tree/master/Kentico.InlineEditor.RichText) inline editor, you can create custom plugins. All [plugins available by Froala](https://www.froala.com/wysiwyg-editor/docs/plugins) are already included in the inline editor.
 
-## 1. Define toolbar configurations
+## Implementing plugins
 
-Within your MVC project, create a JavaScript file for the toolbar configurations. It is recommended to store this file in the `~/Scripts` folder of your project. In this file, define the [toolbar options](https://www.froala.com/wysiwyg-editor/docs/options) for each configuration as seen in the code example below.
+Within your MVC project, create a JavaScript file for your plugins. It is recommended to store this file in the `~/Scripts` folder of your project. Within the file, implement the plugin according to the [Froala documentation](https://www.froala.com/wysiwyg-editor/docs/concepts/custom/plugin).
 
 ```JavaScript
 (function (pageBuilder) {
     var richTextEditor = pageBuilder.richTextEditor = pageBuilder.richTextEditor || {};
-    var configurations = richTextEditor.configurations = richTextEditor.configurations || {};
-    // Overrides the default configuration of widgets (i.e. when no configuration is specified)
-    configurations["default"] = {
-        toolbarVisibleWithoutSelection: true,
-    };
 
-    // Defines a new configuration for a simple toolbar with only formatting
-    // options and disables the inline design of the toolbar
-    configurations["simple"] = {
-        toolbarButtons: ['paragraphFormat', '|', 'bold', 'italic', 'underline', '|', 'align', 'formatOL', 'formatUL'],
-        paragraphFormatSelection: true,
-        toolbarInline: false
-    };
+    // Retrieves the collection of plugins
+    var plugins = richTextEditor.plugins = richTextEditor.plugins || [];
+    // Creates a plugin
+    var myFirstPlugin = function (FroalaEditor) {
+            ...
+        };
+    // Adds the plugin to the collection
+    plugins.push(myFirstPlugin);
 })(window.kentico.pageBuilder);
 ```
 
-Include the script containing the configurations into the layout of your pages (e.g. `~/Views/Shared/_Layout.cshtml`). The toolbar configuration script needs to be registered after page builder scripts.
-```csharp
-@using Kentico.PageBuilder.Web.Mvc
+Include the scripts containing the plugins into the layout of your pages (e.g. `~/Views/Shared/_Layout.cshtml`). The scripts with plugins need to be registered after page builder scripts.
 
-...
+```cshtml
+@using Kentico.PageBuilder.Web.Mvc
 
 @* Register page builder scripts *@
 @Html.Kentico().PageBuilderScripts()
 
-@* Register the toolbar configuration script *@
-@if(Context.Kentico().PageBuilder().EditMode)
+@* Register plugin scripts *@
+@if (Context.Kentico().PageBuilder().EditMode)
 {
-    @Scripts.Render("~/Scripts/MyComponentsConfiguration.js")
+    @Scripts.Render("~/Scripts/SamplePlugins.js")
 }
 ```
 
-## 2. Use defined configurations in widgets
-When rendering the [Rich text](https://github.com/Kentico/ems-mvc-components/tree/master/Kentico.InlineEditor.RichText) inline editor in a view of a widget, specify a configuration name as a parameter of the __RichTextEditor__ method. If you do not specify any configuration, a default configuration (named _default_) is used.
-```csharp
-@using Kentico.PageBuilder.Web.Mvc
-@using Kentico.Components.Web.Mvc.InlineEditors
+## Example - Create a custom toolbar button
+The following example shows you how to create a simple plugin that allows you to replace 'you' in the text with 'Thou'.
 
-@Html.Kentico().RichTextEditor(editablePropertyName, "simple");
+Create a new JavaScript file: `~/Scripts/sampleButtonPlugin.js`
+
+```JavaScript
+(function (pageBuilder) {
+    var richTextEditor = pageBuilder.richTextEditor = pageBuilder.richTextEditor || {};
+
+    // Retrieves the collection of plugins
+    var plugins = richTextEditor.plugins = richTextEditor.plugins || [];
+    // Creates a new Sample Button
+    var sampleButtonPlugin = function (FroalaEditor) {
+            FroalaEditor.DefineIcon("sampleButtonIcon", { NAME: "star", SVG_KEY: "help" });
+            FroalaEditor.RegisterCommand("sampleButton", {
+                title: "Sample Button",
+                icon: "sampleButtonIcon",
+                callback: function () {
+                      var htmlContent = this.html.get();
+                      htmlContent=htmlContent.replace(/you/gi, 'Thou');
+                      this.html.set(htmlContent);
+                }
+            });
+        };
+    // Adds the plugin to the collection
+    plugins.push(myButtonPlugin);
+
+    // Retrieves the collection of toolbar configurations
+    var configurations = richTextEditor.configurations = richTextEditor.configurations || {};
+    // Overrides the default toolbar configuration to display the plugin button
+    configurations["default"] = {
+        toolbarButtons: ['paragraphFormat', '|', 'sampleButton', 'bold', 'italic', 'underline', '|', 'align', 'formatOL', 'formatUL']
+    };
+})(window.kentico.pageBuilder);
 ```
 
-Now, whenever you add widgets containing the [Rich text](https://github.com/Kentico/ems-mvc-components/tree/master/Kentico.InlineEditor.RichText) inline editor to a page through the page builder, you will see a customized toolbar for each widget.
+Register the JavaScript file in the `~/Views/Shared/_Layout.cshtml` file:
+```cshtml
+@if (Context.Kentico().PageBuilder().EditMode)
+{
+    @Scripts.Render("~/Scripts/sampleButtonPlugin.js")
+}
+```
+
+The plugin is now available under the '?' button in the toolbar of the Rich text editor.
