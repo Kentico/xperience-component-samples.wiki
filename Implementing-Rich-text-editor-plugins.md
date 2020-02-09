@@ -59,7 +59,7 @@ Create a new JavaScript file: `~/Scripts/sampleButtonPlugin.js`
             });
         };
     // Adds the plugin to the collection
-    plugins.push(myButtonPlugin);
+    plugins.push(sampleButtonPlugin);
 
     // Retrieves the collection of toolbar configurations
     var configurations = richTextEditor.configurations = richTextEditor.configurations || {};
