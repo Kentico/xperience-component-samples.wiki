@@ -35,7 +35,7 @@ Include the scripts containing the plugins into the layout of your pages (e.g. `
 ```
 
 ## Example - Create a custom toolbar button
-The following example shows you how to create a simple plugin that allows you to replace 'you' in the text with 'Thou'.
+The following example shows you how to create a simple plugin that allows you to replace the occurrences of string 'you' in the text with 'Thou'.
 
 Create a new JavaScript file: `~/Scripts/sampleButtonPlugin.js`
 
