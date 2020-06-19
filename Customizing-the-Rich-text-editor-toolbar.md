@@ -8,9 +8,19 @@ Within your MVC project, create a JavaScript file for the toolbar configurations
 (function (pageBuilder) {
     var richTextEditor = pageBuilder.richTextEditor = pageBuilder.richTextEditor || {};
     var configurations = richTextEditor.configurations = richTextEditor.configurations || {};
-    // Overrides the default configuration of widgets (i.e. when no configuration is specified)
+    // Overrides the "default" configuration of the widget, assuming you haven't specified a different configuration.
+    // the below configuration adds the h5 and h6 values to the paragraphFormat and removes the code value.  Also sets the toolbar to be visible without selecting any text.
     configurations["default"] = {
         toolbarVisibleWithoutSelection: true,
+        paragraphFormat: {
+            N: "Normal",
+            H1: "Headline 1",
+            H2: "Headline 2",
+            H3: "Headline 3",
+            H4: "Headline 4",
+            H5: "Headline 5",
+            H6: "Headline 6",
+        },
     };
 
     // Defines a new configuration for a simple toolbar with only formatting
