@@ -2,7 +2,9 @@ To provide a better experience for content editors, you can customize the toolba
 
 ## 1. Define toolbar configurations
 
-Within your MVC project, create a JavaScript file for the toolbar configurations. It is recommended to store this file in the `~/Scripts` folder of your project. In this file, define the [toolbar options](https://www.froala.com/wysiwyg-editor/docs/options) for each configuration as seen in the code example below.
+Within your MVC project, create a JavaScript file for the toolbar configurations. It is recommended to store this file in the `~/Scripts` folder of your project. In this file, define the [toolbar options](https://www.froala.com/wysiwyg-editor/docs/options) for each configuration as seen in the code example below. In addition to the listed options, you can use the `insertDynamicText` option in your configurations to include personalized text.
+
+> :warning: Avoid using macro constants for toolbar option names (e.g. OPEN_INSERT_LINK_POPUP_COMMAND_NAME), as they are for internal purposes only. It is recommended to always use toolbar options as listed in the [Froala WYSIWYG documentation](https://www.froala.com/wysiwyg-editor/docs/options).
 
 ```JavaScript
 (function (pageBuilder) {
